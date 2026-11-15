@@ -1,0 +1,204 @@
+2026-11-12 16:12:45.326 INFO  [background-preinit] [NO-REQ] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.3.Final
+2026-11-12 16:12:45.373 INFO  [main] [NO-REQ] c.c.backend.BackendApplication - Starting BackendApplication using Java 25.0.4.1 with PID 4098 (/home/sandy/projects/commerce-core/backend/target/classes started by sandy in /home/sandy/projects/commerce-core/backend)
+2026-11-12 16:12:45.375 INFO  [main] [NO-REQ] c.c.backend.BackendApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-12 16:12:46.612 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-11-12 16:12:46.616 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-12 16:12:46.843 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 205 ms. Found 9 JPA repository interfaces.
+2026-11-12 16:12:46.937 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-11-12 16:12:46.939 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-11-12 16:12:46.974 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.auth.repo.RefreshTokenRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:12:46.975 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.auth.repo.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:12:46.976 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.cart.repo.CartRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:12:46.977 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.catalog.repo.ProductRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:12:46.979 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.order.repo.OrderEventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:12:46.980 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.order.repo.OrderRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:12:46.980 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.payment.repo.PaymentRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:12:46.982 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.payment.repo.PendingRefundRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:12:46.982 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.shared.outbox.OutboxRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:12:46.983 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 20 ms. Found 0 Redis repository interfaces.
+2026-11-12 16:12:47.915 INFO  [main] [NO-REQ] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-11-12 16:12:47.926 INFO  [main] [NO-REQ] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-11-12 16:12:47.975 INFO  [main] [NO-REQ] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 2550 ms
+2026-11-12 16:12:48.513 INFO  [main] [NO-REQ] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-11-12 16:12:48.655 INFO  [main] [NO-REQ] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@601d9f3a
+2026-11-12 16:12:48.656 INFO  [main] [NO-REQ] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-11-12 16:12:48.686 INFO  [main] [NO-REQ] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:5432/postgres (PostgreSQL 16.15)
+2026-11-12 16:12:48.809 INFO  [main] [NO-REQ] o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.041s)
+2026-11-12 16:12:48.831 INFO  [main] [NO-REQ] o.f.core.internal.command.DbMigrate - Current version of schema "public": 5
+2026-11-12 16:12:48.835 INFO  [main] [NO-REQ] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2026-11-12 16:12:48.935 INFO  [main] [NO-REQ] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-12 16:12:49.008 INFO  [main] [NO-REQ] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-12 16:12:49.406 INFO  [main] [NO-REQ] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-12 16:12:49.486 INFO  [main] [NO-REQ] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/postgres]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.15
+	Default catalog/schema: postgres/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-12 16:12:50.439 INFO  [main] [NO-REQ] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-12 16:12:50.446 INFO  [main] [NO-REQ] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-12 16:12:50.532 INFO  [main] [NO-REQ] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-12 16:12:52.491 WARN  [main] [NO-REQ] o.s.b.w.s.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'kafkaProducerService' defined in file [/home/sandy/projects/commerce-core/backend/target/classes/com/commercecore/backend/shared/kafka/KafkaProducerService.class]: Unsatisfied dependency expressed through constructor parameter 0: No qualifying bean of type 'org.springframework.kafka.core.KafkaTemplate<java.lang.String, java.lang.Object>' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+2026-11-12 16:12:52.506 INFO  [main] [NO-REQ] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-12 16:12:52.509 INFO  [main] [NO-REQ] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-11-12 16:12:52.512 INFO  [main] [NO-REQ] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-11-12 16:12:52.532 INFO  [main] [NO-REQ] o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-11-12 16:12:52.553 ERROR [main] [NO-REQ] o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Parameter 0 of constructor in com.commercecore.backend.shared.kafka.KafkaProducerService required a bean of type 'org.springframework.kafka.core.KafkaTemplate' that could not be found.
+
+
+Action:
+
+Consider defining a bean of type 'org.springframework.kafka.core.KafkaTemplate' in your configuration.
+
+2026-11-12 16:14:56.351 INFO  [background-preinit] [NO-REQ] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.3.Final
+2026-11-12 16:14:56.381 INFO  [main] [NO-REQ] c.c.backend.BackendApplication - Starting BackendApplication using Java 25.0.4.1 with PID 4281 (/home/sandy/projects/commerce-core/backend/target/classes started by sandy in /home/sandy/projects/commerce-core/backend)
+2026-11-12 16:14:56.382 INFO  [main] [NO-REQ] c.c.backend.BackendApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-12 16:14:57.331 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-11-12 16:14:57.332 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-12 16:14:57.446 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 104 ms. Found 9 JPA repository interfaces.
+2026-11-12 16:14:57.483 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-11-12 16:14:57.484 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-11-12 16:14:57.499 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.auth.repo.RefreshTokenRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:14:57.499 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.auth.repo.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:14:57.500 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.cart.repo.CartRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:14:57.500 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.catalog.repo.ProductRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:14:57.500 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.order.repo.OrderEventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:14:57.500 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.order.repo.OrderRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:14:57.500 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.payment.repo.PaymentRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:14:57.501 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.payment.repo.PendingRefundRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:14:57.501 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.shared.outbox.OutboxRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:14:57.501 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 9 ms. Found 0 Redis repository interfaces.
+2026-11-12 16:14:58.109 INFO  [main] [NO-REQ] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-11-12 16:14:58.121 INFO  [main] [NO-REQ] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-11-12 16:14:58.169 INFO  [main] [NO-REQ] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 1745 ms
+2026-11-12 16:14:58.570 INFO  [main] [NO-REQ] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-11-12 16:14:58.693 INFO  [main] [NO-REQ] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@51fb5fe6
+2026-11-12 16:14:58.694 INFO  [main] [NO-REQ] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-11-12 16:14:58.712 INFO  [main] [NO-REQ] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:5432/postgres (PostgreSQL 16.15)
+2026-11-12 16:14:58.773 INFO  [main] [NO-REQ] o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.024s)
+2026-11-12 16:14:58.816 INFO  [main] [NO-REQ] o.f.core.internal.command.DbMigrate - Current version of schema "public": 5
+2026-11-12 16:14:58.820 INFO  [main] [NO-REQ] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2026-11-12 16:14:58.900 INFO  [main] [NO-REQ] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-12 16:14:58.936 INFO  [main] [NO-REQ] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-12 16:14:59.237 INFO  [main] [NO-REQ] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-12 16:14:59.310 INFO  [main] [NO-REQ] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/postgres]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.15
+	Default catalog/schema: postgres/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-12 16:14:59.352 INFO  [main] [NO-REQ] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-12 16:14:59.358 INFO  [main] [NO-REQ] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-12 16:14:59.439 INFO  [main] [NO-REQ] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-12 16:15:00.782 WARN  [main] [NO-REQ] o.s.b.w.s.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'kafkaProducerService' defined in file [/home/sandy/projects/commerce-core/backend/target/classes/com/commercecore/backend/shared/kafka/KafkaProducerService.class]: Unsatisfied dependency expressed through constructor parameter 0: No qualifying bean of type 'org.springframework.kafka.core.KafkaTemplate<java.lang.String, java.lang.Object>' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+2026-11-12 16:15:00.795 INFO  [main] [NO-REQ] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-12 16:15:00.798 INFO  [main] [NO-REQ] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-11-12 16:15:00.800 INFO  [main] [NO-REQ] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-11-12 16:15:00.816 INFO  [main] [NO-REQ] o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-11-12 16:15:00.832 ERROR [main] [NO-REQ] o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Parameter 0 of constructor in com.commercecore.backend.shared.kafka.KafkaProducerService required a bean of type 'org.springframework.kafka.core.KafkaTemplate' that could not be found.
+
+
+Action:
+
+Consider defining a bean of type 'org.springframework.kafka.core.KafkaTemplate' in your configuration.
+
+2026-11-12 16:24:18.064 INFO  [background-preinit] [NO-REQ] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.3.Final
+2026-11-12 16:24:18.094 INFO  [main] [NO-REQ] c.c.backend.BackendApplication - Starting BackendApplication using Java 25.0.4.1 with PID 4576 (/home/sandy/projects/commerce-core/backend/target/classes started by sandy in /home/sandy/projects/commerce-core/backend)
+2026-11-12 16:24:18.095 INFO  [main] [NO-REQ] c.c.backend.BackendApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-12 16:24:19.031 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-11-12 16:24:19.032 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-12 16:24:19.154 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 112 ms. Found 9 JPA repository interfaces.
+2026-11-12 16:24:19.194 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-11-12 16:24:19.195 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-11-12 16:24:19.209 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.auth.repo.RefreshTokenRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:24:19.209 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.auth.repo.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:24:19.210 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.cart.repo.CartRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:24:19.210 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.catalog.repo.ProductRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:24:19.210 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.order.repo.OrderEventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:24:19.210 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.order.repo.OrderRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:24:19.210 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.payment.repo.PaymentRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:24:19.211 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.payment.repo.PendingRefundRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:24:19.211 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.commercecore.backend.shared.outbox.OutboxRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-11-12 16:24:19.212 INFO  [main] [NO-REQ] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 9 ms. Found 0 Redis repository interfaces.
+2026-11-12 16:24:19.832 INFO  [main] [NO-REQ] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-11-12 16:24:19.843 INFO  [main] [NO-REQ] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-11-12 16:24:19.886 INFO  [main] [NO-REQ] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 1748 ms
+2026-11-12 16:24:20.276 INFO  [main] [NO-REQ] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-11-12 16:24:20.394 INFO  [main] [NO-REQ] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@401b67a9
+2026-11-12 16:24:20.395 INFO  [main] [NO-REQ] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-11-12 16:24:20.414 INFO  [main] [NO-REQ] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:5432/postgres (PostgreSQL 16.15)
+2026-11-12 16:24:20.480 INFO  [main] [NO-REQ] o.f.core.internal.command.DbValidate - Successfully validated 5 migrations (execution time 00:00.026s)
+2026-11-12 16:24:20.515 INFO  [main] [NO-REQ] o.f.core.internal.command.DbMigrate - Current version of schema "public": 5
+2026-11-12 16:24:20.517 INFO  [main] [NO-REQ] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2026-11-12 16:24:20.625 INFO  [main] [NO-REQ] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-12 16:24:20.688 INFO  [main] [NO-REQ] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-12 16:24:20.984 INFO  [main] [NO-REQ] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-12 16:24:21.058 INFO  [main] [NO-REQ] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/postgres]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.15
+	Default catalog/schema: postgres/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-12 16:24:21.993 INFO  [main] [NO-REQ] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-12 16:24:22.001 INFO  [main] [NO-REQ] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-12 16:24:22.084 INFO  [main] [NO-REQ] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-12 16:24:23.453 WARN  [main] [NO-REQ] o.s.b.w.s.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'kafkaProducerService' defined in file [/home/sandy/projects/commerce-core/backend/target/classes/com/commercecore/backend/shared/kafka/KafkaProducerService.class]: Unsatisfied dependency expressed through constructor parameter 0: No qualifying bean of type 'org.springframework.kafka.core.KafkaTemplate<java.lang.String, java.lang.Object>' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+2026-11-12 16:24:23.466 INFO  [main] [NO-REQ] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-12 16:24:23.468 INFO  [main] [NO-REQ] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-11-12 16:24:23.470 INFO  [main] [NO-REQ] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-11-12 16:24:23.485 INFO  [main] [NO-REQ] o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-11-12 16:24:23.501 ERROR [main] [NO-REQ] o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Parameter 0 of constructor in com.commercecore.backend.shared.kafka.KafkaProducerService required a bean of type 'org.springframework.kafka.core.KafkaTemplate' that could not be found.
+
+
+Action:
+
+Consider defining a bean of type 'org.springframework.kafka.core.KafkaTemplate' in your configuration.
+

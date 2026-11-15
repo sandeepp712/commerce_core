@@ -4,7 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="031f8056-9069-4e2b-9f9f-b45600213e5b" name="Changes" comment="" />
+    <list default="true" id="031f8056-9069-4e2b-9f9f-b45600213e5b" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/logs/commerce-core.log" beforeDir="false" afterPath="$PROJECT_DIR$/backend/logs/commerce-core.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/commercecore/backend/BackendApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/commercecore/backend/BackendApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/commercecore/backend/shared/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/commercecore/backend/shared/config/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -38,61 +46,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
+      <entry key="MS100" value="1.9325289047566214E-21" />
+      <entry key="MS500" value="7.238821864947537E-5" />
+      <entry key="S2" value="0.11735242199060238" />
+      <entry key="S5" value="0.6147693637167675" />
+      <entry key="S10" value="1.0997715869165987" />
+      <entry key="S30" value="1.6430918868760653" />
+      <entry key="S60" value="1.8953823022737812" />
+      <entry key="M2" value="2.2064440487938404" />
+      <entry key="M5" value="2.820393622097003" />
+      <entry key="M10" value="3.8068947907058295" />
+      <entry key="M15" value="5.222287254694437" />
+      <entry key="M30" value="10.764027376993416" />
+      <entry key="H1" value="21.329525098415353" />
+      <entry key="H2" value="49.03632962237447" />
+      <entry key="H4" value="110.80965865743005" />
+      <entry key="D1" value="437.2284211414029" />
+      <entry key="W1" value="695.0324216215992" />
+    </decayedCancelled>
+    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
       <entry key="S5" value="1.0" />
       <entry key="S10" value="1.0" />
       <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0" />
-      <entry key="M2" value="1.0000000000240812" />
-      <entry key="M5" value="1.0002495005907215" />
-      <entry key="M10" value="1.0546525504113298" />
-      <entry key="M15" value="1.3299316030433923" />
-      <entry key="M30" value="3.092997261094758" />
-      <entry key="H1" value="8.124284426902193" />
-      <entry key="H2" value="20.25325075731772" />
-      <entry key="H4" value="46.54482162046761" />
-      <entry key="D1" value="279.1279935906604" />
-      <entry key="W1" value="464.0910173510957" />
-    </decayedCancelled>
-    <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="2.883184699950426E-280" />
-      <entry key="S10" value="2.309804666841039E-140" />
-      <entry key="S30" value="4.478894076763366E-47" />
-      <entry key="S60" value="9.453363029389098E-24" />
-      <entry key="M2" value="4.346897350511436E-12" />
-      <entry key="M5" value="4.323732599631607E-5" />
-      <entry key="M10" value="0.009299208727941549" />
-      <entry key="M15" value="0.05577073548482141" />
-      <entry key="M30" value="0.3629960149039617" />
-      <entry key="H1" value="1.5407253149622269" />
-      <entry key="H2" value="5.4250820627108025" />
-      <entry key="H4" value="16.69375993031008" />
-      <entry key="D1" value="149.16699094735142" />
-      <entry key="W1" value="262.67066009578934" />
+      <entry key="S60" value="1.0000000000000504" />
+      <entry key="M2" value="1.0000005025048748" />
+      <entry key="M5" value="1.0089953257179765" />
+      <entry key="M10" value="1.3239137650440531" />
+      <entry key="M15" value="2.22969451041446" />
+      <entry key="M30" value="6.378049232718411" />
+      <entry key="H1" value="13.842041617948976" />
+      <entry key="H2" value="26.073032093768166" />
+      <entry key="H4" value="47.167695018540996" />
+      <entry key="D1" value="196.40177332148295" />
+      <entry key="W1" value="340.0484373809264" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="7.841931521343596E-11" />
-      <entry key="MS500" value="0.009525430422471117" />
-      <entry key="S2" value="0.3124072847676953" />
-      <entry key="S5" value="0.6278970764002542" />
-      <entry key="S10" value="0.7923995686522388" />
-      <entry key="S30" value="0.9253685674762755" />
-      <entry key="S60" value="0.9619607931076378" />
-      <entry key="M2" value="0.9807959997687159" />
-      <entry key="M5" value="0.9925642992091792" />
-      <entry key="M10" value="1.0598552159821737" />
-      <entry key="M15" value="1.3822208296698406" />
-      <entry key="M30" value="3.451971301217538" />
-      <entry key="H1" value="9.660624709874071" />
-      <entry key="H2" value="25.674129503291443" />
-      <entry key="H4" value="63.234235000237746" />
-      <entry key="D1" value="428.2899777569238" />
-      <entry key="W1" value="726.7604335600006" />
+      <entry key="MS100" value="1.4626269989177227E-20" />
+      <entry key="MS500" value="1.0941120993780839E-4" />
+      <entry key="S2" value="0.1524101509967938" />
+      <entry key="S5" value="0.8521320753635891" />
+      <entry key="S10" value="1.580174978034937" />
+      <entry key="S30" value="2.424054635788873" />
+      <entry key="S60" value="2.7787861801626335" />
+      <entry key="M2" value="3.1462377344881345" />
+      <entry key="M5" value="3.804745153416664" />
+      <entry key="M10" value="5.11655472414531" />
+      <entry key="M15" value="7.43823133435723" />
+      <entry key="M30" value="17.124828495273768" />
+      <entry key="H1" value="35.15384870162274" />
+      <entry key="H2" value="75.0930018069086" />
+      <entry key="H4" value="157.9627948885336" />
+      <entry key="D1" value="633.6221144069888" />
+      <entry key="W1" value="1035.079003065228" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -160,7 +168,7 @@
       <command value="mvn compile" />
     </option>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Application.BackendApplicationTests">
     <configuration name="BackendApplicationTests" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="ALTERNATIVE_JRE_PATH" value="$PROJECT_DIR$/../../../../usr/lib/jvm/java-25-openjdk-amd64" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
