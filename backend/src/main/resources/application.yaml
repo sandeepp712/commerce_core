@@ -30,7 +30,7 @@ spring:
   #Task Scheduling
   task:
     scheduling:
-      enabled: false
+      enabled: true
       pool:
         size: 2
 

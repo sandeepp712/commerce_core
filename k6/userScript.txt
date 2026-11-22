@@ -36,3 +36,11 @@ END $$;
 
 
 DELETE FROM "users";
+
+
+TRUNCATE TABLE
+    addresses, cart, cart_item, inventory, inventory_reservations,
+    order_events, order_items, orders, outbox, payments,
+    pending_refunds, products, refresh_tokens, returns,
+    reviews, shipments, users
+CASCADE;

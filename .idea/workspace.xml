@@ -7,11 +7,11 @@
     <list default="true" id="031f8056-9069-4e2b-9f9f-b45600213e5b" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/logs/commerce-core.log" beforeDir="false" afterPath="$PROJECT_DIR$/backend/logs/commerce-core.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/commercecore/backend/BackendApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/commercecore/backend/BackendApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/commercecore/backend/shared/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/commercecore/backend/shared/config/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/commercecore/backend/checkout/service/CheckoutWriter.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/commercecore/backend/checkout/service/CheckoutWriter.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/k6/loadtest-tokens.csv" beforeDir="false" afterPath="$PROJECT_DIR$/k6/loadtest-tokens.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/k6/userScript.txt" beforeDir="false" afterPath="$PROJECT_DIR$/k6/userScript.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,61 +46,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.9325289047566214E-21" />
-      <entry key="MS500" value="7.238821864947537E-5" />
-      <entry key="S2" value="0.11735242199060238" />
-      <entry key="S5" value="0.6147693637167675" />
-      <entry key="S10" value="1.0997715869165987" />
-      <entry key="S30" value="1.6430918868760653" />
-      <entry key="S60" value="1.8953823022737812" />
-      <entry key="M2" value="2.2064440487938404" />
-      <entry key="M5" value="2.820393622097003" />
-      <entry key="M10" value="3.8068947907058295" />
-      <entry key="M15" value="5.222287254694437" />
-      <entry key="M30" value="10.764027376993416" />
-      <entry key="H1" value="21.329525098415353" />
-      <entry key="H2" value="49.03632962237447" />
-      <entry key="H4" value="110.80965865743005" />
-      <entry key="D1" value="437.2284211414029" />
-      <entry key="W1" value="695.0324216215992" />
-    </decayedCancelled>
-    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0000000000000504" />
-      <entry key="M2" value="1.0000005025048748" />
-      <entry key="M5" value="1.0089953257179765" />
-      <entry key="M10" value="1.3239137650440531" />
-      <entry key="M15" value="2.22969451041446" />
-      <entry key="M30" value="6.378049232718411" />
-      <entry key="H1" value="13.842041617948976" />
-      <entry key="H2" value="26.073032093768166" />
-      <entry key="H4" value="47.167695018540996" />
-      <entry key="D1" value="196.40177332148295" />
-      <entry key="W1" value="340.0484373809264" />
+      <entry key="S5" value="1.0000000015430157" />
+      <entry key="S10" value="1.0000392812400594" />
+      <entry key="S30" value="1.0339962474032356" />
+      <entry key="S60" value="1.1867872375439055" />
+      <entry key="M2" value="1.5181175677056982" />
+      <entry key="M5" value="2.6034747701445333" />
+      <entry key="M10" value="4.280495749052632" />
+      <entry key="M15" value="5.894596557880945" />
+      <entry key="M30" value="12.275644062617001" />
+      <entry key="H1" value="30.817661314478265" />
+      <entry key="H2" value="68.51400015625053" />
+      <entry key="H4" value="137.6929390579222" />
+      <entry key="D1" value="495.58389685819606" />
+      <entry key="W1" value="783.445735271569" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.058720171825898525" />
+      <entry key="MS500" value="0.5698456588245723" />
+      <entry key="S2" value="1.3494942360812838" />
+      <entry key="S5" value="2.3798996480425165" />
+      <entry key="S10" value="3.045028720545666" />
+      <entry key="S30" value="3.7251263307409728" />
+      <entry key="S60" value="4.308254256871243" />
+      <entry key="M2" value="5.350806684033358" />
+      <entry key="M5" value="8.151695043825857" />
+      <entry key="M10" value="11.255452976252283" />
+      <entry key="M15" value="13.39831102276138" />
+      <entry key="M30" value="18.86605261221534" />
+      <entry key="H1" value="31.14318474755981" />
+      <entry key="H2" value="52.85184013330659" />
+      <entry key="H4" value="83.94440392433417" />
+      <entry key="D1" value="250.12481458734672" />
+      <entry key="W1" value="407.7451711493634" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4626269989177227E-20" />
-      <entry key="MS500" value="1.0941120993780839E-4" />
-      <entry key="S2" value="0.1524101509967938" />
-      <entry key="S5" value="0.8521320753635891" />
-      <entry key="S10" value="1.580174978034937" />
-      <entry key="S30" value="2.424054635788873" />
-      <entry key="S60" value="2.7787861801626335" />
-      <entry key="M2" value="3.1462377344881345" />
-      <entry key="M5" value="3.804745153416664" />
-      <entry key="M10" value="5.11655472414531" />
-      <entry key="M15" value="7.43823133435723" />
-      <entry key="M30" value="17.124828495273768" />
-      <entry key="H1" value="35.15384870162274" />
-      <entry key="H2" value="75.0930018069086" />
-      <entry key="H4" value="157.9627948885336" />
-      <entry key="D1" value="633.6221144069888" />
-      <entry key="W1" value="1035.079003065228" />
+      <entry key="MS100" value="0.06745176478155235" />
+      <entry key="MS500" value="0.585952581002562" />
+      <entry key="S2" value="1.4570732689420276" />
+      <entry key="S5" value="2.7818491909278316" />
+      <entry key="S10" value="3.6780660584723" />
+      <entry key="S30" value="4.613290789802368" />
+      <entry key="S60" value="5.409121376645338" />
+      <entry key="M2" value="6.814140185166542" />
+      <entry key="M5" value="10.721213997295981" />
+      <entry key="M10" value="15.511534615628209" />
+      <entry key="M15" value="19.272354855141877" />
+      <entry key="M30" value="31.12239319850698" />
+      <entry key="H1" value="61.936576413411736" />
+      <entry key="H2" value="121.33976299786106" />
+      <entry key="H4" value="221.61441922614037" />
+      <entry key="D1" value="745.698132845872" />
+      <entry key="W1" value="1191.1886030381004" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -112,48 +112,49 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.BackendApplicationTests.executor&quot;: &quot;Run&quot;,
-    &quot;Application.MintAwsTokens.executor&quot;: &quot;Run&quot;,
-    &quot;Application.com.commercecore.backend.BackendApplicationTests.executor&quot;: &quot;Profiler#1&quot;,
-    &quot;Flyway.Flyway Migrate 1.executor&quot;: &quot;Run&quot;,
-    &quot;Flyway.Flyway Migrate.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CheckoutTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CheckoutTest.whenCheckoutSucceeds_inventoryIsReserved.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CheckoutTest.whenDownstreamFailAfterReservation_inventoryRollsBackCompletely.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.InventoryRepositoryTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.LoadTestTokenGenerator.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.LoadTestTokenGenerator.generateTokens.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.OrderStateMachineTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.OrderStateMachineTest.exhaustiveCheck_all49Pairs.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.WebhookRaceConditionTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.WebhookRaceConditionTest.whenWebhookArrivesAfterExpiry_orderStaysExpiredAndRefundIsInitiated.executor&quot;: &quot;Run&quot;,
-    &quot;Maven.backend [compile].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;Spring Boot.BackendApplication.executor&quot;: &quot;Run&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;//wsl.localhost/Ubuntu/home/sandy/projects/commerce-core&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;build.tools&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.BackendApplicationTests.executor": "Run",
+    "Application.MintAwsTokens.executor": "Run",
+    "Application.com.commercecore.backend.BackendApplicationTests.executor": "Profiler#1",
+    "Flyway.Flyway Migrate 1.executor": "Run",
+    "Flyway.Flyway Migrate.executor": "Run",
+    "JUnit.BackendApplicationTests.generatePasswordHash.executor": "Run",
+    "JUnit.CheckoutTest.executor": "Run",
+    "JUnit.CheckoutTest.whenCheckoutSucceeds_inventoryIsReserved.executor": "Run",
+    "JUnit.CheckoutTest.whenDownstreamFailAfterReservation_inventoryRollsBackCompletely.executor": "Run",
+    "JUnit.InventoryRepositoryTest.executor": "Run",
+    "JUnit.LoadTestTokenGenerator.executor": "Run",
+    "JUnit.LoadTestTokenGenerator.generateTokens.executor": "Run",
+    "JUnit.OrderStateMachineTest.executor": "Run",
+    "JUnit.OrderStateMachineTest.exhaustiveCheck_all49Pairs.executor": "Run",
+    "JUnit.WebhookRaceConditionTest.executor": "Run",
+    "JUnit.WebhookRaceConditionTest.whenWebhookArrivesAfterExpiry_orderStaysExpiredAndRefundIsInitiated.executor": "Run",
+    "Maven.backend [compile].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.BackendApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "//wsl.localhost/Ubuntu/home/sandy/projects/commerce-core",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.jshint": "",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "build.tools"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;redis&quot;,
-      &quot;postgresql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "redis",
+      "postgresql"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="\\wsl.localhost\Ubuntu\home\sandy\projects\commerce-core\backend\src\test\java\com\commercecore\backend" />
@@ -168,22 +169,7 @@
       <command value="mvn compile" />
     </option>
   </component>
-  <component name="RunManager" selected="Application.BackendApplicationTests">
-    <configuration name="BackendApplicationTests" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="ALTERNATIVE_JRE_PATH" value="$PROJECT_DIR$/../../../../usr/lib/jvm/java-25-openjdk-amd64" />
-      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
-      <option name="MAIN_CLASS_NAME" value="com.commercecore" />
-      <option name="PROGRAM_PARAMETERS" value="$PROJECT_DIR$/../../.m2/repository$MODULE_DIR$" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.commercecore.backend.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
+  <component name="RunManager" selected="JUnit.BackendApplicationTests.generatePasswordHash">
     <configuration name="MintAwsTokens" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.commercecore.backend.MintAwsTokens" />
       <module name="backend" />
@@ -235,6 +221,22 @@
       <module name="backend" />
       <method v="2" />
     </configuration>
+    <configuration name="BackendApplicationTests.generatePasswordHash" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="backend" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.commercecore.backend.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.commercecore.backend" />
+      <option name="MAIN_CLASS_NAME" value="com.commercecore.backend.BackendApplicationTests" />
+      <option name="METHOD_NAME" value="generatePasswordHash" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="LoadTestTokenGenerator" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="backend" />
       <extension name="coverage">
@@ -285,11 +287,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.BackendApplicationTests.generatePasswordHash" />
         <item itemvalue="Application.com.commercecore.backend.BackendApplicationTests" />
         <item itemvalue="JUnit.LoadTestTokenGenerator.generateTokens" />
         <item itemvalue="JUnit.LoadTestTokenGenerator" />
         <item itemvalue="Application.MintAwsTokens" />
-        <item itemvalue="Application.BackendApplicationTests" />
       </list>
     </recent_temporary>
   </component>
