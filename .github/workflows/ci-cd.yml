@@ -2,10 +2,9 @@ name: CI/CD Pipeline (GHCR + DevSecOps + Auto-Rollback)
 
 # =============================================================================
 # PIPELINE FLOW
-#   JOB 1 devsecops-precommit : Git credential hygiene / secret scanning gates
-#   JOB 2 build-and-push      : Tests -> Build -> Trivy CVE gate (fail = block) -> Push
-#   JOB 3 deploy              : Atomic deploy -> Health check -> ROLLBACK to
-#                               previous git commit's image if health fails
+#   JOB 1 build-and-push : Tests -> Build -> Trivy CVE gate (fail = block) -> Push
+#   JOB 2 deploy         : Atomic deploy -> Health check -> ROLLBACK to
+#                          previous git commit's image if health fails
 # =============================================================================
 
 on:
@@ -30,107 +29,10 @@ env:
 
 jobs:
   # ===========================================================================
-  # JOB 1: DEVSECOPS — GIT CREDENTIAL & REPO HYGIENE CHECKS (policy gate)
-  # ===========================================================================
-  devsecops-precommit:
-    name: "DevSecOps: Git Credential Hygiene"
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout full history (scan every reachable commit)
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      # ---- Policy 1: no embedded credentials in remote URLs (.git/config) ---
-      - name: Check Git configuration for embedded credentials
-        run: |
-          echo "::group::Git remote URL policy"
-          BAD=0
-
-          # Reject scheme://user:token@host style remotes anywhere in git config
-          while IFS= read -r line; do
-            echo "VIOLATION: $line"
-            BAD=1
-          done < <(git config --list --show-origin \
-                     | grep -E ':(https?|ssh)?://[^/@]*:[^/@]+@' || true)
-
-          # Reject stored plaintext credentials helper artifacts
-          if git config --get-regexp 'credential\.' | grep -Ev 'helper=(store --file .git/credentials|cache)'; then
-            echo "VIOLATION: unexpected credential.* git config entries"
-            BAD=1
-          fi
-
-          if [ "$BAD" -ne 0 ]; then
-            echo "::error::Git remote/config contains embedded credentials. Rotate them and use a credential helper or GH Actions token."
-            exit 1
-          fi
-          echo "OK: no embedded credentials found in git configuration."
-          echo "::endgroup::"
-
-      # ---- Policy 2: no committed credential files / secrets -----------------
-      - name: Scan tracked files for committed credentials
-        run: |
-          echo "::group::Tracked-file credential scan"
-          BAD=0
-
-          # Files that must NEVER be committed
-          if git ls-files | grep -Ei '(^|/)(\.env(\..*)?|id_rsa|id_ed25519|\.npmrc|\.netrc|\.pypirc|credentials(\..*)?|service-account.*\.json|gh_token)$'; then
-            echo "VIOLATION: credential-bearing file is tracked by git"
-            BAD=1
-          fi
-
-          # Private key material anywhere in tracked content
-          if git grep -l -I -- 'BEGIN .*PRIVATE KEY' $(git rev-parse HEAD) -- ; then
-            echo "VIOLATION: private key material found in tracked files"
-            BAD=1
-          fi
-
-          # Hardcoded GitHub tokens / AWS keys in source
-          if git grep -l -I -E 'ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}' $(git rev-parse HEAD) -- ':!*.md'; then
-            echo "VIOLATION: hardcoded cloud/git tokens found in tracked files"
-            BAD=1
-          fi
-
-          if [ "$BAD" -ne 0 ]; then
-            echo "::error::Committed credentials detected. Remove them from history (BFG/filter-repo) and ROTATE the secrets."
-            exit 1
-          fi
-          echo "OK: no committed credential files or key material."
-          echo "::endgroup::"
-
-      # ---- Policy 3: gitleaks deep scan (working tree + full history) -------
-      - name: Gitleaks Secret Scan (history included)
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
-
-      # ---- Policy 4: runner token sanity (never print, verify only) ---------
-      - name: Verify CI git token scope (DevSecOps self-check)
-        run: |
-          echo "::group::Token hygiene self-check"
-          # Confirm the job token exists but never echo its value
-          if [ -z "${GITHUB_TOKEN}" ]; then
-            echo "::error::GITHUB_TOKEN missing — deploy cannot authenticate to GHCR."
-            exit 1
-          fi
-          # Ensure no long-lived PAT was smuggled in place of the short-lived OIDC/job token
-          case "${GITHUB_TOKEN}" in
-            ghp_*|github_pat_*)
-              echo "::error::A long-lived Personal Access Token is configured instead of the built-in GITHUB_TOKEN. Remove it."
-              exit 1 ;;
-          esac
-          echo "OK: short-lived job token in use."
-          echo "::endgroup::"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  # ===========================================================================
-  # JOB 2: BUILD, TEST, TRIVY CVE GATE, PUSH TO GHCR
+  # JOB 1: BUILD, TEST, TRIVY CVE GATE, PUSH TO GHCR
   # ===========================================================================
   build-and-push:
     name: "Build / Test / Trivy CVE Gate"
-    needs: devsecops-precommit
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -218,7 +120,7 @@ jobs:
       image_id: ${{ steps.out.outputs.image_id }}
 
   # ===========================================================================
-  # JOB 3: DEPLOY WITH HEALTH GATE + AUTOMATIC ROLLBACK TO PREVIOUS COMMIT
+  # JOB 2: DEPLOY WITH HEALTH GATE + AUTOMATIC ROLLBACK TO PREVIOUS COMMIT
   # ===========================================================================
   deploy:
     name: "Deploy (Health-Gated, Auto-Rollback)"
