@@ -1,4 +1,12 @@
-name: CI/CD Pipeline (GHCR)
+name: CI/CD Pipeline (GHCR + DevSecOps + Auto-Rollback)
+
+# =============================================================================
+# PIPELINE FLOW
+#   JOB 1 devsecops-precommit : Git credential hygiene / secret scanning gates
+#   JOB 2 build-and-push      : Tests -> Build -> Trivy CVE gate (fail = block) -> Push
+#   JOB 3 deploy              : Atomic deploy -> Health check -> ROLLBACK to
+#                               previous git commit's image if health fails
+# =============================================================================
 
 on:
   push:
@@ -6,32 +14,133 @@ on:
       - main
     paths:
       - 'backend/**'
+      - '.github/workflows/ci-cd.yml'
+  workflow_dispatch: {}
+
+# Least privilege at the workflow level; jobs elevate only where required
+permissions:
+  contents: read
+
+concurrency:
+  group: cicd-main
+  cancel-in-progress: false   # never cancel a deploy mid-flight
+
+env:
+  IMAGE_NAME: ghcr.io/${{ github.repository }}   # lowercased in-job below
 
 jobs:
-  # ==========================================
-  # JOB 1: BUILD, TEST, AND PUSH TO GHCR
-  # ==========================================
+  # ===========================================================================
+  # JOB 1: DEVSECOPS — GIT CREDENTIAL & REPO HYGIENE CHECKS (policy gate)
+  # ===========================================================================
+  devsecops-precommit:
+    name: "DevSecOps: Git Credential Hygiene"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history (scan every reachable commit)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # ---- Policy 1: no embedded credentials in remote URLs (.git/config) ---
+      - name: Check Git configuration for embedded credentials
+        run: |
+          echo "::group::Git remote URL policy"
+          BAD=0
+
+          # Reject scheme://user:token@host style remotes anywhere in git config
+          while IFS= read -r line; do
+            echo "VIOLATION: $line"
+            BAD=1
+          done < <(git config --list --show-origin \
+                     | grep -E ':(https?|ssh)?://[^/@]*:[^/@]+@' || true)
+
+          # Reject stored plaintext credentials helper artifacts
+          if git config --get-regexp 'credential\.' | grep -Ev 'helper=(store --file .git/credentials|cache)'; then
+            echo "VIOLATION: unexpected credential.* git config entries"
+            BAD=1
+          fi
+
+          if [ "$BAD" -ne 0 ]; then
+            echo "::error::Git remote/config contains embedded credentials. Rotate them and use a credential helper or GH Actions token."
+            exit 1
+          fi
+          echo "OK: no embedded credentials found in git configuration."
+          echo "::endgroup::"
+
+      # ---- Policy 2: no committed credential files / secrets -----------------
+      - name: Scan tracked files for committed credentials
+        run: |
+          echo "::group::Tracked-file credential scan"
+          BAD=0
+
+          # Files that must NEVER be committed
+          if git ls-files | grep -Ei '(^|/)(\.env(\..*)?|id_rsa|id_ed25519|\.npmrc|\.netrc|\.pypirc|credentials(\..*)?|service-account.*\.json|gh_token)$'; then
+            echo "VIOLATION: credential-bearing file is tracked by git"
+            BAD=1
+          fi
+
+          # Private key material anywhere in tracked content
+          if git grep -l -I -- 'BEGIN .*PRIVATE KEY' $(git rev-parse HEAD) -- ; then
+            echo "VIOLATION: private key material found in tracked files"
+            BAD=1
+          fi
+
+          # Hardcoded GitHub tokens / AWS keys in source
+          if git grep -l -I -E 'ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}' $(git rev-parse HEAD) -- ':!*.md'; then
+            echo "VIOLATION: hardcoded cloud/git tokens found in tracked files"
+            BAD=1
+          fi
+
+          if [ "$BAD" -ne 0 ]; then
+            echo "::error::Committed credentials detected. Remove them from history (BFG/filter-repo) and ROTATE the secrets."
+            exit 1
+          fi
+          echo "OK: no committed credential files or key material."
+          echo "::endgroup::"
+
+      # ---- Policy 3: gitleaks deep scan (working tree + full history) -------
+      - name: Gitleaks Secret Scan (history included)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
+
+      # ---- Policy 4: runner token sanity (never print, verify only) ---------
+      - name: Verify CI git token scope (DevSecOps self-check)
+        run: |
+          echo "::group::Token hygiene self-check"
+          # Confirm the job token exists but never echo its value
+          if [ -z "${GITHUB_TOKEN}" ]; then
+            echo "::error::GITHUB_TOKEN missing — deploy cannot authenticate to GHCR."
+            exit 1
+          fi
+          # Ensure no long-lived PAT was smuggled in place of the short-lived OIDC/job token
+          case "${GITHUB_TOKEN}" in
+            ghp_*|github_pat_*)
+              echo "::error::A long-lived Personal Access Token is configured instead of the built-in GITHUB_TOKEN. Remove it."
+              exit 1 ;;
+          esac
+          echo "OK: short-lived job token in use."
+          echo "::endgroup::"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ===========================================================================
+  # JOB 2: BUILD, TEST, TRIVY CVE GATE, PUSH TO GHCR
+  # ===========================================================================
   build-and-push:
+    name: "Build / Test / Trivy CVE Gate"
+    needs: devsecops-precommit
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write # Required to push to GHCR
+      packages: write   # push to GHCR
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Gitleaks Secret Scan
-        run: | 
-          docker run --rm \
-            -v ${{ github.workspace }}:/repo \
-            zricethezav/gitleaks:latest detect \
-            --source /repo \
-            --redact \
-            --no-banner \
-            --verbose
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
@@ -49,72 +158,198 @@ jobs:
       - name: Run Tests
         run: mvn clean test -f backend/pom.xml
 
+      - name: Normalize Image Name (GHCR requires lowercase)
+        run: echo "IMAGE_ID=$(echo ghcr.io/${{ github.repository }} | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+
       - name: Log in to GitHub Container Registry
-        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-
-      # Split build and push so we can scan in between
-      - name: Build Docker Image
-        run: |
-          # GHCR requires lowercase image names. 
-          # github.repository is usually lowercase, but this ensures it.
-          IMAGE_ID=ghcr.io/${{ github.repository }}
-          IMAGE_ID=$(echo $IMAGE_ID | tr '[A-Z]' '[a-z]')
-          docker build -t $IMAGE_ID:${{ github.sha }} -f backend/Dockerfile backend/
-
-      - name: Trivy Image Scan
-        uses: aquasecurity/trivy-action@master
+        uses: docker/login-action@v3
         with:
-          image-ref: ghcr.io/${{ github.repository }}:${{ github.sha }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Split build and push so we can CVE-scan BEFORE anything is published
+      - name: Build Docker Image
+        run: docker build -t "$IMAGE_ID:${{ github.sha }}" -f backend/Dockerfile backend/
+
+      # ---- DevSecOps gate: Trivy CVE scan (image) ---------------------------
+      - name: Trivy Image CVE Scan (HIGH/CRITICAL block the pipeline)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: image
+          image-ref: ${{ env.IMAGE_ID }}:${{ github.sha }}
           format: table
-          exit-code: 1
+          exit-code: '1'
           severity: HIGH,CRITICAL
           ignore-unfixed: true
+          vuln-type: os,library
+          scanners: vuln
 
-      - name: Push Docker Image
-        run: |
-          IMAGE_ID=ghcr.io/${{ github.repository }}
-          IMAGE_ID=$(echo $IMAGE_ID | tr '[A-Z]' '[a-z]')
-          docker push $IMAGE_ID:${{ github.sha }}
-          
+      # ---- DevSecOps gate: Trivy dependency manifest scan (fail-fast) -------
+      - name: Trivy Dependency (pom.xml) CVE Scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: backend/pom.xml
+          format: table
+          exit-code: '1'
+          severity: CRITICAL
+          ignore-unfixed: true
 
-  # ==========================================
-  # JOB 2: DEPLOY TO AWS EC2
-  # ==========================================
+      # ---- DevSecOps gate: IaC misconfiguration scan -------------------------
+      - name: Trivy Config-as-Code Scan (Dockerfile / compose)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: .
+          format: table
+          exit-code: '1'
+          severity: HIGH,CRITICAL
+          scanners: misconfig
+
+      - name: Push Docker Image (immutable tag = git SHA)
+        run: docker push "$IMAGE_ID:${{ github.sha }}"
+
+      - name: Export image reference for deploy job
+        id: out
+        run: echo "image_id=$IMAGE_ID" >> "$GITHUB_OUTPUT"
+
+    outputs:
+      image_id: ${{ steps.out.outputs.image_id }}
+
+  # ===========================================================================
+  # JOB 3: DEPLOY WITH HEALTH GATE + AUTOMATIC ROLLBACK TO PREVIOUS COMMIT
+  # ===========================================================================
   deploy:
+    name: "Deploy (Health-Gated, Auto-Rollback)"
     needs: build-and-push
     runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
 
     steps:
-      - name: Deploy to EC2 via SSH
+      - name: Deploy to EC2 via SSH (atomic swap + rollback)
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
-          # Pass the GitHub Token to the EC2 instance securely via environment variables
-          envs: GITHUB_TOKEN, GITHUB_ACTOR, IMAGE_ID, IMAGE_TAG
+          script_stop: true
+          command_timeout: 15m
+          envs: GITHUB_TOKEN, GITHUB_ACTOR, IMAGE_ID, IMAGE_TAG, PREV_TAG
           script: |
-            # 1. Log in to GHCR on the EC2 instance
-            echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-            
-            # 2. Pull the new image
-            docker pull $IMAGE_ID:$IMAGE_TAG
-            
-            # 3. Graceful restart (Stop, Remove, Run)
-            docker stop commerce-core-app || true
-            docker rm commerce-core-app || true
-            
-            docker run -d \
-              --name commerce-core-app \
-              -p 8080:8080 \
-              --restart unless-stopped \
-              --env-file .env \
-              $IMAGE_ID:$IMAGE_TAG
-            
-            # 4. Clean up old images to prevent disk space exhaustion
-            docker image prune -f
+            set -euo pipefail
+
+            APP=commerce-core-app
+            HEALTH_URL="http://localhost:8080/actuator/health"
+            RELEASES_FILE="$HOME/.app_releases"        # append-only deploy ledger
+
+            log() { echo "[$(date -u +%FT%TZ)] $*"; }
+
+            # ------------------------------------------------------------------
+            # 0. Authenticate to GHCR with the short-lived CI token
+            # ------------------------------------------------------------------
+            echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin >/dev/null
+
+            # ------------------------------------------------------------------
+            # 1. Resolve the PREVIOUS deployed commit (rollback target)
+            #    Prefer the local release ledger; fall back to GHCR tag listing.
+            # ------------------------------------------------------------------
+            ROLLBACK_TAG="$(tail -n 1 "$RELEASES_FILE" 2>/dev/null || true)"
+            if [ -z "$ROLLBACK_TAG" ]; then
+              log "No local release ledger — querying GHCR for previously pushed commit tags..."
+              ROLLBACK_TAG="$(curl -sf -H "Authorization: Bearer $GITHUB_TOKEN" \
+                "https://ghcr.io/v2/${IMAGE_ID#ghcr.io/}/tags/list?n=50" \
+                | tr ',' '\n' | grep -oE '[0-9a-f]{40}' | grep -v "^${IMAGE_TAG}$" | head -n 1 || true)"
+            fi
+            log "Current=$IMAGE_TAG  RollbackTarget=${ROLLBACK_TAG:-NONE}"
+
+            # ------------------------------------------------------------------
+            # 2. Pull new image BEFORE touching the running container
+            # ------------------------------------------------------------------
+            docker pull "$IMAGE_ID:$IMAGE_TAG"
+
+            # ------------------------------------------------------------------
+            # 3. Helper: start a container from a given tag and gate on health
+            # ------------------------------------------------------------------
+            start_container() {
+              local TAG="$1"
+              docker stop "$APP" 2>/dev/null || true
+              docker rm   "$APP" 2>/dev/null || true
+              docker run -d \
+                --name "$APP" \
+                -p 8080:8080 \
+                --restart unless-stopped \
+                --env-file "$HOME/.env" \
+                --health-cmd "wget -qO- http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"'" \
+                --health-interval 10s --health-timeout 5s --health-retries 6 --health-start-period 45s \
+                "$IMAGE_ID:$TAG" >/dev/null
+            }
+
+            wait_healthy() {
+              local TAG="$1" ATTEMPTS=36 SLEEP=5   # 36*5 = 180s budget
+              for i in $(seq 1 $ATTEMPTS); do
+                STATUS="$(curl -sf "$HEALTH_URL" 2>/dev/null | grep -oE '"status":"[A-Z]+"' | head -n1 || true)"
+                STATE="$(docker inspect -f '{{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{end}}' "$APP" 2>/dev/null || echo missing)"
+                log "Health probe $i/$ATTEMPTS -> http=[${STATUS:-DOWN}] container=[$STATE]"
+                if echo "$STATUS" | grep -q '"status":"UP"'; then return 0; fi
+                if echo "$STATE" | grep -qE 'exited|dead'; then
+                  log "Container died early — tailing logs:"; docker logs --tail 50 "$APP" || true; return 1
+                fi
+                sleep $SLEEP
+              done
+              return 1
+            }
+
+            # ------------------------------------------------------------------
+            # 4. Deploy candidate + health gate
+            # ------------------------------------------------------------------
+            log "Deploying $IMAGE_TAG ..."
+            start_container "$IMAGE_TAG"
+            if wait_healthy "$IMAGE_TAG"; then
+              echo "$IMAGE_TAG" >> "$RELEASES_FILE"
+              log "SUCCESS: $IMAGE_TAG is healthy. Recording release."
+              docker image prune -f
+              exit 0
+            fi
+
+            # ------------------------------------------------------------------
+            # 5. HEALTH FAILED -> AUTOMATIC ROLLBACK TO PREVIOUS GIT COMMIT
+            # ------------------------------------------------------------------
+            log "FAILURE: $IMAGE_TAG did not pass the health gate. Initiating rollback..."
+            docker logs --tail 100 "$APP" || true
+
+            if [ -z "$ROLLBACK_TAG" ]; then
+              echo "::error::No previous commit found to roll back to — MANUAL INTERVENTION REQUIRED."
+              exit 1
+            fi
+            if ! docker image inspect "$IMAGE_ID:$ROLLBACK_TAG" >/dev/null 2>&1; then
+              log "Pulling rollback image $ROLLBACK_TAG ..."
+              docker pull "$IMAGE_ID:$ROLLBACK_TAG" || {
+                echo "::error::Rollback image unavailable and health check failed — MANUAL INTERVENTION REQUIRED."
+                exit 1
+              }
+            fi
+
+            log "Rolling back to previous commit $ROLLBACK_TAG ..."
+            start_container "$ROLLBACK_TAG"
+            if wait_healthy "$ROLLBACK_TAG"; then
+              log "ROLLBACK OK: previous commit $ROLLBACK_TAG restored and healthy."
+              docker rmi "$IMAGE_ID:$IMAGE_TAG" 2>/dev/null || true
+              echo "::error::Deployment of $IMAGE_TAG failed health checks; automatically rolled back to $ROLLBACK_TAG."
+              exit 1     # fail the pipeline so the bad commit is flagged
+            else
+              echo "::error::CRITICAL: rollback to $ROLLBACK_TAG also failed health checks — MANUAL INTERVENTION REQUIRED."
+              exit 1
+            fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_ACTOR: ${{ github.actor }}
-          IMAGE_ID: ghcr.io/${{ github.repository }}
+          IMAGE_ID: ${{ needs.build-and-push.outputs.image_id }}
           IMAGE_TAG: ${{ github.sha }}
+
+      - name: Notify on failure (placeholder for Slack/PagerDuty hook)
+        if: failure()
+        run: |
+          echo "::warning::Pipeline failed at deploy stage. Previous commit deployment state preserved on host; check EC2 logs."
